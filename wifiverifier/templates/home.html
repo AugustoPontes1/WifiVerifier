@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Análise de Oscilação da Latência em Rede</h1>
+
+<p>
+Este sistema tem como objetivo demonstrar, de forma simples e acessível,
+como ocorre a oscilação da latência em redes de computadores e como ela
+impacta o uso cotidiano da internet por usuários em geral.
+</p>
+
+<p>
+A latência representa o tempo necessário para que um pacote de dados
+viaje do seu dispositivo até um destino na rede. Oscilações nesse tempo
+podem causar atrasos perceptíveis em aplicações como chamadas de vídeo,
+jogos online e navegação web.
+</p>
+
+<hr>
+
+<h2>Realizar Medição de Latência</h2>
+
+<p>
+Informe um endereço de destino (por exemplo, <strong>google.com</strong>)
+para realizar uma medição simples de latência utilizando o comando ping.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <label for="destino">Endereço de destino:</label><br>
+    <input 
+        type="text" 
+        id="destino" 
+        name="destino" 
+        placeholder="ex: google.com"
+        required
+    >
+    
+    <br><br>
+    
+    <button type="submit">
+        Medir Latência
+    </button>
+</form>
+
+<hr>
+
+<h2>Sobre o Projeto</h2>
+
+<p>
+Os dados coletados por meio desta aplicação são utilizados para fins
+acadêmicos, compondo a metodologia experimental de um estudo sobre
+oscilação de latência em redes, voltado ao público geral.
+</p>
+
+<p>
+Para compreender melhor os conceitos envolvidos ou a metodologia adotada,
+acesse as seções:
+</p>
+
+<ul>
+    <li>
+        <a href="{% url 'conceitos' %}">Conceitos Fundamentais</a>
+    </li>
+    <li>
+        <a href="{% url 'metodologia' %}">Metodologia</a>
+    </li>
+    <li>
+        <a href="{% url 'resultados' %}">Resultados</a>
+    </li>
+</ul>
+
+{% endblock %}

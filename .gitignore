@@ -1,0 +1,49 @@
+# Python
+*.pyc
+__pycache__/
+*~$
+*.log
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+MANIFEST
+
+# Virtual Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Django-specific
+# Database
+db.sqlite3
+# local_settings.py can contain sensitive information like the SECRET_KEY and database credentials.
+local_settings.py
+# Static files and media uploads (if managed locally and not part of the source)
+staticfiles/
+media/
+
+# IDE specific (optional, add based on your IDE)
+.idea/  # For PyCharm or IntelliJ
+.vscode/ # For VS Code personal settings (not shared config)
+
+# OS generated files
+.DS_Store
+Thumbs.db

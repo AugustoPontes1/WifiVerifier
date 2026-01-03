@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Resultados da Análise de Latência</h2>
+
+{% if medicoes %}
+    <canvas id="grafico"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = [
+        {% for m in medicoes %}
+            "{{ forloop.counter }}",
+        {% endfor %}
+    ];
+
+    const data = [
+        {% for m in medicoes %}
+            {{ m.latencia_ms|floatformat:2 }},
+        {% endfor %}
+    ];
+
+    new Chart(document.getElementById("grafico"), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Latência (ms)',
+                data: data,
+                borderWidth: 2,
+                tension: 0.4,
+                fill: false
+            }]
+        },
+        options: {
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Amostra (tempo discreto)'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Latência (ms)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% else %}
+    <p><strong>Nenhuma medição registrada.</strong></p>
+{% endif %}
+
+{% endblock %}
